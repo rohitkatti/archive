@@ -1,0 +1,17 @@
+name: Bug Report
+description: Something is not working
+title: "[Bug] "
+labels:
+  - bug
+
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened?
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
