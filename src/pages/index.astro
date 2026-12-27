@@ -1,37 +1,47 @@
 ---
+import { getEssays } from "../lib/content";
+
+const essays = await getEssays();
+
 const title = "Sutra";
 ---
 
 <html>
-<head>
-<title>{title}</title>
-</head>
+    <head>
+        <title>Essays | Sutra</title>
+        <!-- <title>{title}</title> -->
+    </head>
 
-<body>
+    <!-- <body>
+        <main>
+            <h1>Sutra</h1>
 
-<main>
+            <p>Threads of a life, connected into meaning.</p>
 
-<h1>Sutra</h1>
+            <section>
+                <h2>Explore</h2>
 
-<p>
-Threads of a life,
-connected into meaning.
-</p>
+                <ul>
+                    <li>Essays</li>
+                    <li>Stories</li>
+                    <li>Journeys</li>
+                    <li>Ideas</li>
+                </ul>
+            </section>
+        </main>
+    </body> -->
 
-<section>
+    <body>
+        <h1>Essays</h1>
 
-<h2>Explore</h2>
+        {essays.map((essay) => (
+            <article>
+                <h2>
+                    <a href={`/essays/${essay.slug}`}>{essay.title}</a>
+                </h2>
 
-<ul>
-<li>Essays</li>
-<li>Stories</li>
-<li>Journeys</li>
-<li>Ideas</li>
-</ul>
-
-</section>
-
-</main>
-
-</body>
+                <p>{essay.created}</p>
+            </article>
+        ))}
+    </body>
 </html>

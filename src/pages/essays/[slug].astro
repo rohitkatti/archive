@@ -1,0 +1,43 @@
+---
+import { getEssays } from "../../lib/content";
+import type { Essay } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const essays = await getEssays();
+
+  return essays.map((essay) => ({
+    params: {
+      slug: essay.slug,
+    },
+    props: {
+      essay,
+    },
+  }));
+}
+
+const { essay } = Astro.props as {
+  essay: Essay;
+};
+---
+
+<html>
+  <head>
+    <title>{essay.title}</title>
+  </head>
+
+  <body>
+    <h1>{essay.title}</h1>
+
+    <p>
+      Published:
+      {essay.created}
+    </p>
+
+    <!-- <article>
+
+{essay.body}
+
+</article> -->
+    <article set:html={essay.body} />
+  </body>
+</html>
