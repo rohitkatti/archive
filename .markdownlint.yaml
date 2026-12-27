@@ -1,0 +1,28 @@
+# Sutra Markdown Rules
+
+# Allow long-form writing and documentation
+MD013:
+  line_length: 120
+  heading_line_length: 120
+  code_block_line_length: 120
+
+# Essays and templates can contain multiple headings
+MD025: false
+
+# Headings may contain punctuation
+MD026: false
+
+# Not every markdown file needs a title
+MD041: false
+
+# Code blocks without language tags are acceptable
+MD040: false
+
+# URLs in documentation are acceptable
+MD034: false
+
+# We don't enforce list indentation yet
+MD007: false
+
+# Ensure files end cleanly
+MD047: true
