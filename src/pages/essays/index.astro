@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getEssays } from "../../lib/content";
+
+const essays = await getEssays();
+---
+
+<BaseLayout title="Essays">
+    <h1>Essays</h1>
+
+    {essays.map((essay) => (
+        <article>
+            <h2>
+                <a href={`/essays/${essay.slug}`}>{essay.title}</a>
+            </h2>
+
+            <p>{essay.created}</p>
+        </article>
+    ))}
+</BaseLayout>

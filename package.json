@@ -17,5 +17,8 @@
     "fast-glob": "^3.3.3",
     "gray-matter": "^4.0.3",
     "marked": "^18.4.4"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.25.0"
   }
 }

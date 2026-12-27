@@ -1,47 +1,9 @@
 ---
-import { getEssays } from "../lib/content";
-
-const essays = await getEssays();
-
-const title = "Sutra";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html>
-    <head>
-        <title>Essays | Sutra</title>
-        <!-- <title>{title}</title> -->
-    </head>
+<BaseLayout title="Home">
+    <h1>Sutra</h1>
 
-    <!-- <body>
-        <main>
-            <h1>Sutra</h1>
-
-            <p>Threads of a life, connected into meaning.</p>
-
-            <section>
-                <h2>Explore</h2>
-
-                <ul>
-                    <li>Essays</li>
-                    <li>Stories</li>
-                    <li>Journeys</li>
-                    <li>Ideas</li>
-                </ul>
-            </section>
-        </main>
-    </body> -->
-
-    <body>
-        <h1>Essays</h1>
-
-        {essays.map((essay) => (
-            <article>
-                <h2>
-                    <a href={`/essays/${essay.slug}`}>{essay.title}</a>
-                </h2>
-
-                <p>{essay.created}</p>
-            </article>
-        ))}
-    </body>
-</html>
+    <p>Ideas, memories and craftsmanship woven together.</p>
+</BaseLayout>

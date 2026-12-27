@@ -28,11 +28,6 @@ export async function getEssays(): Promise<Essay[]> {
         }
     );
 
-
-    console.log("CONTENT PATH:", CONTENT_PATH);
-    console.log("FILES FOUND:", files);
-
-
     const essays = await Promise.all(
         files.map(async (file) => {
 
